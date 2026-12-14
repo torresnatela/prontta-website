@@ -50,6 +50,7 @@ describe('MetaPixel', () => {
     expect(window.fbq?.disablePushState).toBe(true)
     expect(pixelCalls()).toEqual([
       ['init', PIXEL_ID],
+      ['set', 'autoConfig', true, PIXEL_ID],
       ['track', 'PageView'],
     ])
 
@@ -57,9 +58,23 @@ describe('MetaPixel', () => {
     rerender(<MetaPixel pixelId={PIXEL_ID} />)
 
     expect(fbeventsScripts()).toHaveLength(1)
-    expect(pixelCalls()).toEqual([
-      ['init', PIXEL_ID],
+    expect(pixelCalls().slice(3)).toEqual([
+      ['set', 'autoConfig', true, PIXEL_ID],
       ['track', 'PageView'],
+    ])
+  })
+
+  it('desliga os eventos automáticos ao entrar na área logada e religa ao sair', () => {
+    const { rerender } = render(<MetaPixel pixelId={PIXEL_ID} />)
+
+    pathname = '/painel/propostas'
+    rerender(<MetaPixel pixelId={PIXEL_ID} />)
+    expect(pixelCalls().slice(3)).toEqual([['set', 'autoConfig', false, PIXEL_ID]])
+
+    pathname = '/'
+    rerender(<MetaPixel pixelId={PIXEL_ID} />)
+    expect(pixelCalls().slice(4)).toEqual([
+      ['set', 'autoConfig', true, PIXEL_ID],
       ['track', 'PageView'],
     ])
   })

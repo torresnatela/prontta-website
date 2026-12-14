@@ -77,9 +77,16 @@ export function MetaPixel({ pixelId }: { pixelId: string }) {
   const pathname = usePathname()
 
   useEffect(() => {
-    if (!pathname || !isMetaPixelTrackedPath(pathname)) return
+    if (!pathname) return
+    const tracked = isMetaPixelTrackedPath(pathname)
+    // Enquanto o visitante só esteve na área logada, o pixel nem é carregado.
+    if (!tracked && !window.fbq) return
     installMetaPixel(pixelId)
-    window.fbq?.('track', 'PageView')
+    // Uma vez carregado, o SDK continua na página nas navegações client-side e
+    // registra cliques sozinho (eventos automáticos, ex. SubscribedButtonClick).
+    // Desliga isso na área logada e religa ao voltar para as páginas públicas.
+    window.fbq?.('set', 'autoConfig', tracked, pixelId)
+    if (tracked) window.fbq?.('track', 'PageView')
   }, [pathname, pixelId])
 
   return null

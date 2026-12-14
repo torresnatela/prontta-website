@@ -46,10 +46,14 @@ que abre um PR com o artigo já validado (veja [`BLOG-MCP.md`](BLOG-MCP.md)).
 | --- | --- | --- |
 | `NEXT_PUBLIC_SITE_URL` | URL canônica (default: `https://pronttasaude.com.br`) | Não |
 | `NEXT_PUBLIC_GA_ID` | ID do Google Analytics 4 (ex.: `G-XXXXXXX`) | Para ativar GA |
+| `NEXT_PUBLIC_META_PIXEL_ID` | ID do Meta Pixel (padrão: `1042973301420849`; vazio desativa o pixel) | Não |
 | `NEXT_PUBLIC_GSC_VERIFICATION` | Código de verificação do Search Console | Para verificar via meta tag |
 | `BLOG_MCP_TOKEN` / `BLOG_GITHUB_TOKEN` | MCP de publicação do blog (ver `BLOG-MCP.md`) | Para usar o MCP |
 
-Sem `NEXT_PUBLIC_GA_ID`, o banner de cookies e o GA não são renderizados.
+Sem `NEXT_PUBLIC_GA_ID`, o GA não é renderizado. O banner de cookies aparece
+enquanto houver GA ou Meta Pixel configurado, e os dois só carregam depois do
+aceite. Para desligar o pixel, defina `NEXT_PUBLIC_META_PIXEL_ID` como vazio;
+o banner some só quando GA e pixel estão ambos desligados.
 
 ## Passos manuais (uma vez, fora do código)
 
