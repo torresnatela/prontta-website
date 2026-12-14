@@ -62,6 +62,11 @@ export const siteConfig = {
   /** Variáveis de ambiente para analytics/verificação (configuradas na Vercel). */
   analytics: {
     gaId: process.env.NEXT_PUBLIC_GA_ID,
+    /**
+     * Meta Pixel (Facebook/Instagram Ads). O ID não é segredo — fica no HTML de
+     * qualquer site que usa o pixel. A env permite trocar sem novo deploy de código.
+     */
+    metaPixelId: process.env.NEXT_PUBLIC_META_PIXEL_ID ?? '1042973301420849',
     googleVerification: process.env.NEXT_PUBLIC_GSC_VERIFICATION,
   },
 } as const
