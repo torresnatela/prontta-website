@@ -82,6 +82,13 @@ export function MetaPixel({ pixelId }: { pixelId: string }) {
     // Enquanto o visitante só esteve na área logada, o pixel nem é carregado.
     if (!tracked && !window.fbq) return
     installMetaPixel(pixelId)
+    // Antes do fbevents.js carregar, as chamadas ficam numa fila e o SDK usa a
+    // URL do momento em que processa a fila. Se o visitante já entrou na área
+    // logada, descarta os PageViews pendentes para não enviar essa URL.
+    const fbq = window.fbq
+    if (!tracked && fbq && !fbq.callMethod) {
+      fbq.queue = fbq.queue.filter((args) => (args as unknown[])[0] !== 'track')
+    }
     // Uma vez carregado, o SDK continua na página nas navegações client-side e
     // registra cliques sozinho (eventos automáticos, ex. SubscribedButtonClick).
     // Desliga isso na área logada e religa ao voltar para as páginas públicas.

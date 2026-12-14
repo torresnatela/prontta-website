@@ -69,11 +69,17 @@ describe('MetaPixel', () => {
 
     pathname = '/painel/propostas'
     rerender(<MetaPixel pixelId={PIXEL_ID} />)
-    expect(pixelCalls().slice(3)).toEqual([['set', 'autoConfig', false, PIXEL_ID]])
+    // O SDK ainda não carregou (jsdom): o PageView pendente da home é
+    // descartado para não sair com a URL do /painel.
+    expect(pixelCalls()).toEqual([
+      ['init', PIXEL_ID],
+      ['set', 'autoConfig', true, PIXEL_ID],
+      ['set', 'autoConfig', false, PIXEL_ID],
+    ])
 
     pathname = '/'
     rerender(<MetaPixel pixelId={PIXEL_ID} />)
-    expect(pixelCalls().slice(4)).toEqual([
+    expect(pixelCalls().slice(3)).toEqual([
       ['set', 'autoConfig', true, PIXEL_ID],
       ['track', 'PageView'],
     ])
