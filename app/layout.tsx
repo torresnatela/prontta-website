@@ -104,7 +104,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         {/* O modal "Simular proposta" é aberto pelo Header e pelos CTAs de
             qualquer página pública, por isso o provider mora aqui. */}
         <SimulatorGateProvider>{children}</SimulatorGateProvider>
-        <CookieConsent gaId={siteConfig.analytics.gaId} />
+        <CookieConsent
+          gaId={siteConfig.analytics.gaId}
+          metaPixelId={siteConfig.analytics.metaPixelId}
+        />
       </body>
     </html>
   )

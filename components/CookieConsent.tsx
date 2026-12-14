@@ -5,17 +5,20 @@ import { GoogleAnalytics } from '@next/third-parties/google'
 import { motion, AnimatePresence } from 'framer-motion'
 import { Cookie } from 'lucide-react'
 import { Button } from './ui/Button'
+import { MetaPixel } from './MetaPixel'
 
-const STORAGE_KEY = 'prontta-cookie-consent'
+// v2: o consentimento passou a cobrir também cookies de publicidade (Meta
+// Pixel). Quem aceitou só a análise antes é perguntado de novo (LGPD).
+const STORAGE_KEY = 'prontta-cookie-consent-v2'
 type Consent = 'accepted' | 'rejected'
 
 /**
  * Banner de consentimento de cookies (LGPD) que controla o carregamento do
- * Google Analytics. O GA só é injetado depois do usuário aceitar; a decisão
- * fica salva em localStorage. Se NEXT_PUBLIC_GA_ID não estiver configurado,
- * nada é renderizado.
+ * Google Analytics e do Meta Pixel. Os dois só são injetados depois do usuário
+ * aceitar; a decisão fica salva em localStorage. Sem nenhum dos dois
+ * configurado, nada é renderizado.
  */
-export function CookieConsent({ gaId }: { gaId?: string }) {
+export function CookieConsent({ gaId, metaPixelId }: { gaId?: string; metaPixelId?: string }) {
   const [consent, setConsent] = useState<Consent | null>(null)
   const [mounted, setMounted] = useState(false)
 
@@ -30,14 +33,15 @@ export function CookieConsent({ gaId }: { gaId?: string }) {
     setConsent(value)
   }
 
-  // Sem GA configurado: não há o que consentir.
-  if (!gaId) return null
+  // Sem GA nem Pixel configurados: não há o que consentir.
+  if (!gaId && !metaPixelId) return null
 
   const showBanner = mounted && consent === null
 
   return (
     <>
-      {consent === 'accepted' && <GoogleAnalytics gaId={gaId} />}
+      {consent === 'accepted' && gaId && <GoogleAnalytics gaId={gaId} />}
+      {consent === 'accepted' && metaPixelId && <MetaPixel pixelId={metaPixelId} />}
 
       <AnimatePresence>
         {showBanner && (
@@ -55,8 +59,9 @@ export function CookieConsent({ gaId }: { gaId?: string }) {
                 <div className="flex flex-1 items-start gap-3">
                   <Cookie className="mt-0.5 h-6 w-6 shrink-0 text-cyan" />
                   <p className="text-[14px] leading-[1.6] text-ink-2 md:text-[15px]">
-                    Usamos cookies para analisar o tráfego e melhorar sua experiência. Você pode
-                    aceitar ou recusar a coleta de dados de análise.
+                    Usamos cookies de análise e de publicidade (Google e Meta) para medir o
+                    tráfego, melhorar sua experiência e nossos anúncios. Você pode aceitar ou
+                    recusar.
                   </p>
                 </div>
                 <div className="flex items-center gap-3 shrink-0">
