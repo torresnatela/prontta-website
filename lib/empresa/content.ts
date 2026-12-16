@@ -38,8 +38,8 @@ import type { ServiceModel } from './pricing';
  *     normas dos conselhos não médicos (CFP, CFN, CFFa), já que os programas
  *     corporativos são dominados por psicologia e nutrição.
  *
- * ⚠️ NUNCA escrever "a preço de custo". O divisor 0,37 do engine é
- * `1 − margem 0,40 − infra 0,08 − imposto 0,15`: a margem da Prontta já está
+ * ⚠️ NUNCA escrever "a preço de custo". O divisor 0,32 do engine é
+ * `1 − margem 0,45 − infra 0,08 − imposto 0,15`: a margem da Prontta já está
  * dentro do repasse. O termo correto é "preço Prontta ao contratante".
  */
 
@@ -227,8 +227,8 @@ const HERO_EXAMPLE = {
   title: 'Exemplo de benefício simulado',
   note: '50 consultas/mês e 5 Programas de Saúde para uma empresa de 320 colaboradores',
   stats: [
-    { label: 'Investimento / mês', value: 'R$ 6.627,67' },
-    { label: 'Por colaborador / mês', value: 'R$ 20,71' },
+    { label: 'Investimento / mês', value: 'R$ 7.295,00' },
+    { label: 'Por colaborador / mês', value: 'R$ 22,80' },
     { label: 'Colaboradores cobertos', value: '320' },
   ],
   disclaimer:

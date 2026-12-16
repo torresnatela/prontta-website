@@ -17,6 +17,12 @@ export interface BenefitPDFData {
 
 /** Tudo que o template de PDF precisa — já derivado, para não recalcular no render. */
 export interface ProposalPDFPayload {
+  /**
+   * Modelo de preços com que os números foram calculados. Ausente = modelo atual.
+   * O painel injeta a versão salva, para o PDF de uma proposta antiga não
+   * imprimir a versão vigente sobre valores de outro modelo.
+   */
+  pricingModelVersion?: string;
   state: ProposalState;
   consultations: ConsultationsSummary;
   programs: ProgramsSummary;

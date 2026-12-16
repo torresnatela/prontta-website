@@ -19,7 +19,7 @@ export function ceilToStep(value: number, step: number = PRICE_STEP): number {
   return Math.ceil(value / step - FLOAT_EPSILON) * step;
 }
 
-/** Custo por consulta: (valor-hora ÷ consultas/hora do plano) ÷ divisor 0,37, arred. p/ cima. */
+/** Custo por consulta: (valor-hora ÷ consultas/hora do plano) ÷ divisor 0,32, arred. p/ cima. */
 export function getConsultationCost(specialtyId: string, plan: PlanId): number {
   const specialty = getSpecialty(specialtyId);
   return ceilToStep(specialty.valorHora / specialty.consultsPerHour[plan] / PRICE_FORMATION_DIVISOR);

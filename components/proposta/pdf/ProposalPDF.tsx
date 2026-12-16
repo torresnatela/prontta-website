@@ -679,7 +679,7 @@ export function ProposalPDF({ payload }: { payload: ProposalPDFPayload }) {
           <Text>
             {c.brand} · {siteConfig.contact.phoneDisplay} · {siteConfig.contact.email}
           </Text>
-          <Text>Modelo {PRICING_MODEL_VERSION}</Text>
+          <Text>Modelo {payload.pricingModelVersion ?? PRICING_MODEL_VERSION}</Text>
         </View>
       </Page>
     </Document>

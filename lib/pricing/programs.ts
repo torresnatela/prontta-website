@@ -1,3 +1,4 @@
+import { PRICE_FORMATION_DIVISOR, PROGRAM_COST_REFERENCE_DIVISOR } from './constants';
 import type { Cycle, Program } from './types';
 
 type CompositionSpec = Array<[string, number]>;
@@ -7,7 +8,9 @@ type CompositionSpec = Array<[string, number]>;
  * Fonte: planilha oficial "Prontta_Simulador_Precos_DRE" (aba 4. Programas de Saúde).
  *
  * Duas colunas oficiais por ciclo, e elas NÃO são a mesma coisa:
- *  - `costs`  → "Custo consultas": custo-base, sem o fee de plataforma.
+ *  - `costs`  → "Custo-base consultas (margem 40%)" (coluna I), sem o fee de plataforma.
+ *               O custo vigente ("Custo consultas", coluna D) é derivado aqui:
+ *               ROUND(base × 0,37 ÷ divisor atual) — ver `currentProgramCost`.
  *  - `prices` → "Preço paciente V8": preço de tabela ao paciente, arredondado
  *               comercialmente (Performance 6m = R$ 2.700 = 6 × R$ 450).
  *
@@ -15,6 +18,10 @@ type CompositionSpec = Array<[string, number]>;
  * ceil((custoBase + fee de plataforma) ÷ (1 − margem), 5). O V8 é a referência
  * sugerida, sempre ≥ o derivado com a margem padrão de 30%.
  */
+/** Custo vigente do programa a partir do custo-base de referência (aba 4, coluna D). */
+export const currentProgramCost = (referenceCost: number): number =>
+  Math.round((referenceCost * PROGRAM_COST_REFERENCE_DIVISOR) / PRICE_FORMATION_DIVISOR);
+
 const program = (
   id: string,
   name: string,
@@ -30,7 +37,11 @@ const program = (
     name,
     description,
     channels,
-    costByCycle: { 3: costs[0], 6: costs[1], 12: costs[2] },
+    costByCycle: {
+      3: currentProgramCost(costs[0]),
+      6: currentProgramCost(costs[1]),
+      12: currentProgramCost(costs[2]),
+    },
     patientPriceByCycle: { 3: prices[0], 6: prices[1], 12: prices[2] },
     compositionByCycle: cycles.reduce(
       (acc, cycle, i) => {

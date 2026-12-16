@@ -88,7 +88,7 @@ export type ProposalAction =
 /**
  * Estado inicial semeado com o mix de referência do HTML oficial (44 consultas + 6 programas),
  * todo em agenda dedicada fechando plantões (sem alertas ao abrir).
- * Confere: total ao paciente R$ 28.900 → resultado líquido R$ 6.457/mês (margem ~22,3%).
+ * Confere: total ao paciente R$ 24.180 → resultado líquido R$ 986,20/mês (margem ~4,1%).
  */
 export const initialProposalState: ProposalState = {
   mode: 'revenda',
@@ -123,8 +123,8 @@ export const initialProposalState: ProposalState = {
  * psicologia e nutrição; programas de saúde mental e de sono), não o mix de uma
  * clínica. Todas as linhas fecham plantão — a proposta abre sem alertas.
  *
- * Confere: R$ 3.850/mês em consultas (50) + R$ 1.278,67/mês em programas +
- * R$ 1.499 de software = R$ 6.627,67/mês. Com 320 elegíveis, R$ 20,71 por
+ * Confere: R$ 4.350/mês em consultas (50) + R$ 1.446,00/mês em programas +
+ * R$ 1.499 de software = R$ 7.295,00/mês. Com 320 elegíveis, R$ 22,80 por
  * colaborador. `lib/empresa/content.ts` espelha esses números no hero.
  */
 const BENEFIT_SEED = {

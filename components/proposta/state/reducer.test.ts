@@ -18,7 +18,7 @@ describe('initialProposalState', () => {
     const consultations = summarizeConsultations(s.consultationLines, s.margins.consulta);
     const programs = summarizePrograms(s.programSelections, s.margins.programa);
     const totals = consolidateProposal(consultations, programs, s.implantation);
-    expect(totals.totalContractValue).toBe(21320);
+    expect(totals.totalContractValue).toBe(24180);
 
     // toda linha semente fecha plantão (sem alertas ao abrir)
     for (const line of consultations.lines) {
@@ -32,7 +32,7 @@ describe('initialProposalState', () => {
       expenses: s.dre.expenses,
       softwareMonthlyFee: totals.softwareMonthlyFee,
     });
-    expect(dre.resultadoLiquido).toBeCloseTo(331.8, 4);
+    expect(dre.resultadoLiquido).toBeCloseTo(986.2, 4);
   });
 });
 
@@ -143,7 +143,7 @@ describe('createInitialProposalState — modo benefício', () => {
     }
     // Com margem 0, preço ao contratante === repasse.
     expect(summary.patientPrice).toBe(summary.subtotalCost);
-    expect(summary.patientPrice).toBe(3850);
+    expect(summary.patientPrice).toBe(4350);
   });
 
   it('reproduz os números que o hero da empresa promete', () => {
@@ -158,8 +158,8 @@ describe('createInitialProposalState — modo benefício', () => {
       funding: s.benefit.funding,
     });
 
-    expect(cost.monthlyTotal).toBeCloseTo(6627.67, 2);
-    expect(cost.costPerEligible).toBeCloseTo(20.71, 2);
+    expect(cost.monthlyTotal).toBeCloseTo(7295.0, 2);
+    expect(cost.costPerEligible).toBeCloseTo(22.8, 2);
     expect(cost.eligible).toBe(320);
     expect(cost.adherents).toBe(144);
   });

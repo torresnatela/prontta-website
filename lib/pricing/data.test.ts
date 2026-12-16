@@ -18,35 +18,35 @@ import type { PlanId } from './types';
  * plantão esperados por plano [popular, intermediário, premium]. Trava erros de digitação.
  */
 const GOLDEN: Record<string, { costs: [number, number, number]; shifts: [number, number, number] }> = {
-  'cardiologia-adulto': { costs: [130, 165, 325], shifts: [10, 8, 4] },
-  dermatologia: { costs: [130, 165, 325], shifts: [10, 8, 4] },
-  endocrinologia: { costs: [130, 165, 325], shifts: [10, 8, 4] },
-  fonoaudiologia: { costs: [125, 85, 165], shifts: [6, 8, 4] },
-  gastroenterologia: { costs: [130, 165, 325], shifts: [10, 8, 4] },
-  geriatria: { costs: [130, 165, 325], shifts: [10, 8, 4] },
-  'ginecologia-obstetricia': { costs: [130, 165, 325], shifts: [10, 8, 4] },
-  hematologia: { costs: [165, 205, 410], shifts: [10, 8, 4] },
-  hepatologia: { costs: [220, 275, 545], shifts: [10, 8, 4] },
-  infectologia: { costs: [165, 205, 410], shifts: [10, 8, 4] },
-  'medicina-da-familia': { costs: [130, 165, 325], shifts: [10, 8, 4] },
-  nefrologia: { costs: [165, 205, 410], shifts: [10, 8, 4] },
-  'neurologia-adulto': { costs: [105, 205, 410], shifts: [16, 8, 4] },
-  neuropediatria: { costs: [275, 340, 680], shifts: [10, 8, 4] },
-  nutricao: { costs: [75, 85, 110], shifts: [6, 6, 4] },
-  nutrologia: { costs: [145, 180, 355], shifts: [10, 8, 4] },
-  oftalmologia: { costs: [130, 165, 325], shifts: [10, 8, 4] },
-  ortopedia: { costs: [130, 165, 325], shifts: [10, 8, 4] },
-  otorrinolaringologia: { costs: [130, 165, 325], shifts: [10, 8, 4] },
-  pediatria: { costs: [165, 205, 410], shifts: [10, 8, 4] },
-  pneumologia: { costs: [105, 205, 410], shifts: [16, 8, 4] },
-  proctologia: { costs: [165, 205, 410], shifts: [10, 8, 4] },
-  'psicologia-adulto': { costs: [75, 55, 110], shifts: [6, 8, 4] },
-  'psicologia-infantil': { costs: [125, 125, 165], shifts: [6, 6, 4] },
-  'psiquiatria-adulto': { costs: [130, 165, 325], shifts: [10, 8, 4] },
-  'psiquiatria-infantil': { costs: [195, 245, 490], shifts: [10, 8, 4] },
-  reumatologia: { costs: [165, 205, 410], shifts: [10, 8, 4] },
-  urologia: { costs: [130, 165, 325], shifts: [10, 8, 4] },
-  'medico-generalista': { costs: [80, 95, 190], shifts: [10, 8, 4] },
+  'cardiologia-adulto': { costs: [150, 190, 375], shifts: [10, 8, 4] },
+  dermatologia: { costs: [150, 190, 375], shifts: [10, 8, 4] },
+  endocrinologia: { costs: [150, 190, 375], shifts: [10, 8, 4] },
+  fonoaudiologia: { costs: [145, 95, 190], shifts: [6, 8, 4] },
+  gastroenterologia: { costs: [150, 190, 375], shifts: [10, 8, 4] },
+  geriatria: { costs: [190, 235, 470], shifts: [10, 8, 4] },
+  'ginecologia-obstetricia': { costs: [150, 190, 375], shifts: [10, 8, 4] },
+  hematologia: { costs: [190, 235, 470], shifts: [10, 8, 4] },
+  hepatologia: { costs: [250, 315, 625], shifts: [10, 8, 4] },
+  infectologia: { costs: [190, 235, 470], shifts: [10, 8, 4] },
+  'medicina-da-familia': { costs: [150, 190, 375], shifts: [10, 8, 4] },
+  'medico-generalista': { costs: [90, 110, 220], shifts: [10, 8, 4] },
+  nefrologia: { costs: [190, 235, 470], shifts: [10, 8, 4] },
+  'neurologia-adulto': { costs: [190, 235, 470], shifts: [10, 8, 4] },
+  neuropediatria: { costs: [315, 395, 785], shifts: [10, 8, 4] },
+  nutricao: { costs: [85, 95, 125], shifts: [6, 6, 4] },
+  nutrologia: { costs: [165, 205, 410], shifts: [10, 8, 4] },
+  oftalmologia: { costs: [150, 190, 375], shifts: [10, 8, 4] },
+  ortopedia: { costs: [150, 190, 375], shifts: [10, 8, 4] },
+  otorrinolaringologia: { costs: [150, 190, 375], shifts: [10, 8, 4] },
+  pediatria: { costs: [190, 235, 470], shifts: [10, 8, 4] },
+  pneumologia: { costs: [190, 235, 470], shifts: [10, 8, 4] },
+  proctologia: { costs: [190, 235, 470], shifts: [10, 8, 4] },
+  'psicologia-adulto': { costs: [85, 65, 125], shifts: [6, 8, 4] },
+  'psicologia-infantil': { costs: [145, 145, 190], shifts: [6, 6, 4] },
+  'psiquiatria-adulto': { costs: [150, 190, 375], shifts: [10, 8, 4] },
+  'psiquiatria-infantil': { costs: [225, 285, 565], shifts: [10, 8, 4] },
+  reumatologia: { costs: [190, 235, 470], shifts: [10, 8, 4] },
+  urologia: { costs: [150, 190, 375], shifts: [10, 8, 4] },
 };
 
 const PLANS: PlanId[] = ['popular', 'intermediario', 'premium'];
@@ -71,20 +71,23 @@ describe('catálogo de especialidades (golden da tabela oficial)', () => {
 });
 
 describe('catálogo de programas (custo-base oficial)', () => {
-  /** [3m, 6m, 12m] — custo-base do programa (dado oficial que alimenta a fórmula). */
+  /**
+   * [3m, 6m, 12m] — custo vigente do programa (aba 4, coluna D "Custo consultas"):
+   * ROUND(custo-base da coluna I × 0,37 ÷ divisor atual 0,32).
+   */
   const GOLDEN_COSTS: Record<string, [number, number, number]> = {
-    performance: [844, 1485, 2532],
-    'emagrecimento-inteligente': [714, 1355, 2272],
-    'mente-em-equilibrio': [568, 1136, 1910],
-    'desenvolvimento-infantil': [1636, 3272, 5274],
-    'desenvolvimento-adolescente': [1220, 2440, 3627],
-    'mulher-plena': [844, 1745, 2792],
-    'fertilidade-e-vida': [974, 1745, 2792],
-    'respirar-livre': [877, 1681, 2631],
-    'saude-capilar': [536, 869, 1478],
-    'longevidade-ativa': [974, 1745, 2955],
-    'coracao-em-dia': [844, 1485, 2272],
-    'sono-e-energia': [790, 1507, 2663],
+    performance: [976, 1717, 2928],
+    'emagrecimento-inteligente': [826, 1567, 2627],
+    'mente-em-equilibrio': [657, 1314, 2208],
+    'desenvolvimento-infantil': [1892, 3783, 6098],
+    'desenvolvimento-adolescente': [1411, 2821, 4194],
+    'mulher-plena': [976, 2018, 3228],
+    'fertilidade-e-vida': [1126, 2018, 3228],
+    'respirar-livre': [1014, 1944, 3042],
+    'saude-capilar': [620, 1005, 1709],
+    'longevidade-ativa': [1126, 2018, 3417],
+    'coracao-em-dia': [976, 1717, 2627],
+    'sono-e-energia': [913, 1742, 3079],
   };
 
   /**
@@ -92,18 +95,18 @@ describe('catálogo de programas (custo-base oficial)', () => {
    * É a coluna "Ref. calc. ÷0,70" da aba 4, não o preço de tabela (ver GOLDEN_V8).
    */
   const GOLDEN_SELL_30: Record<string, [number, number, number]> = {
-    performance: [1350, 2480, 4190],
-    'emagrecimento-inteligente': [1165, 2295, 3820],
-    'mente-em-equilibrio': [955, 1980, 3300],
-    'desenvolvimento-infantil': [2480, 5035, 8110],
-    'desenvolvimento-adolescente': [1890, 3845, 5755],
-    'mulher-plena': [1350, 2850, 4560],
-    'fertilidade-e-vida': [1535, 2850, 4560],
-    'respirar-livre': [1400, 2760, 4330],
-    'saude-capilar': [910, 1600, 2685],
-    'longevidade-ativa': [1535, 2850, 4795],
-    'coracao-em-dia': [1350, 2480, 3820],
-    'sono-e-energia': [1275, 2510, 4380],
+    performance: [1540, 2810, 4755],
+    'emagrecimento-inteligente': [1325, 2600, 4325],
+    'mente-em-equilibrio': [1085, 2235, 3730],
+    'desenvolvimento-infantil': [2850, 5765, 9285],
+    'desenvolvimento-adolescente': [2160, 4390, 6565],
+    'mulher-plena': [1540, 3240, 5185],
+    'fertilidade-e-vida': [1755, 3240, 5185],
+    'respirar-livre': [1595, 3135, 4920],
+    'saude-capilar': [1030, 1795, 3015],
+    'longevidade-ativa': [1755, 3240, 5455],
+    'coracao-em-dia': [1540, 2810, 4325],
+    'sono-e-energia': [1450, 2850, 4970],
   };
 
   /** [3m, 6m, 12m] — coluna "Preço paciente V8": o preço de tabela ao paciente. */
@@ -149,13 +152,14 @@ describe('catálogo de programas (custo-base oficial)', () => {
     });
   });
 
-  it('nunca sugere um preço de tabela abaixo do derivado na margem padrão', () => {
-    // Se o V8 ficasse abaixo, o "preço sugerido Prontta" mostraria ao dono da
-    // academia um número que nem cobre a margem de 30% do próprio modelo.
-    for (const [id, sell] of Object.entries(GOLDEN_SELL_30)) {
-      CYCLES.forEach((cycle, i) => {
-        expect(getProgramOfficialPrice(id, cycle), `V8 ${id}/${cycle}m`).toBeGreaterThanOrEqual(
-          sell[i],
+  it('o preço de tabela V8 sempre cobre o repasse à Prontta', () => {
+    // Com a margem Prontta em 45% (desde 16/11/2026) o V8 ficou ABAIXO do preço
+    // derivado na margem padrão de 30% em quase todos os ciclos — a planilha
+    // manteve o V8. O mínimo que ele precisa garantir é não vender abaixo do repasse.
+    for (const id of Object.keys(GOLDEN_COSTS)) {
+      CYCLES.forEach((cycle) => {
+        expect(getProgramOfficialPrice(id, cycle), `V8 ${id}/${cycle}m`).toBeGreaterThan(
+          getProgramRepasse(id, cycle),
         );
       });
     }
