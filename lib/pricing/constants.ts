@@ -5,15 +5,26 @@ import type { Cycle } from './types';
  * Fonte: planilha oficial "Prontta_Simulador_Precos_DRE" (aba 1. Premissas).
  * As margens são EDITÁVEIS pelo usuário; o restante é fixo e versionado.
  */
-export const PRICING_MODEL_VERSION = '3.1';
+export const PRICING_MODEL_VERSION = '3.2';
 
-/** Divisor de formação do custo da consulta: 1 − margem 0,40 − infra 0,08 − imposto 0,15 */
-export const PRICE_FORMATION_DIVISOR = 0.37;
+/**
+ * Divisor de formação do custo da consulta: 1 − margem Prontta 0,45 − infra 0,08 − imposto 0,15.
+ * Margem Prontta de 45% desde 16/11/2026 (antes 40%, divisor 0,37).
+ */
+export const PRICE_FORMATION_DIVISOR = 0.32;
+
+/**
+ * Divisor de REFERÊNCIA dos custos-base dos programas (margem antiga de 40%).
+ * Os custos-base de `programs.ts` (aba 4, coluna I) foram calculados com ele;
+ * o custo vigente é ROUND(base × 0,37 ÷ PRICE_FORMATION_DIVISOR), como na planilha.
+ * Não alterar ao mudar a margem — altere só `PRICE_FORMATION_DIVISOR`.
+ */
+export const PROGRAM_COST_REFERENCE_DIVISOR = 0.37;
 
 /**
  * Preços sempre arredondados para cima ao múltiplo de R$ 5 (aba 1. Premissas, item E).
  *
- * ⚠️ Já foi 50 por engano, o que inflava toda consulta em até R$ 49 — Cardiologia
+ * ⚠️ Já foi 50 por engano, o que inflava toda consulta em até R$ 49 — no modelo 3.1, Cardiologia
  * Popular saía R$ 150 em vez dos R$ 130 da planilha, e Nutrição R$ 100 em vez de
  * R$ 75. `lib/pricing/data.test.ts` trava a tabela inteira contra a planilha.
  */

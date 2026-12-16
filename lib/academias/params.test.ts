@@ -72,10 +72,10 @@ describe('parseOfferParams — preço', () => {
   });
 
   it('sobe o preço até o repasse — a página nunca anuncia abaixo do custo Prontta', () => {
-    // performance/6: repasse 1735 → mínimo 289,1666…/mês
+    // performance/6: repasse 1967 → mínimo 327,8333…/mês
     const minimo = minMonthlyPrice('performance', 6);
-    expect(minimo).toBeCloseTo(289.1667, 4);
-    expect(parseOfferParams({ preco: '1' }).preco).toBeCloseTo(289.17, 2);
+    expect(minimo).toBeCloseTo(327.8333, 4);
+    expect(parseOfferParams({ preco: '1' }).preco).toBeCloseTo(327.83, 2);
   });
 
   it('limita o teto para não explodir o layout', () => {
@@ -83,9 +83,9 @@ describe('parseOfferParams — preço', () => {
   });
 
   it('clampa contra o repasse do programa/ciclo que vieram na MESMA URL', () => {
-    // longevidade/12: repasse 3355 → mínimo 279,58/mês
+    // longevidade/12: repasse 3817 → mínimo 318,08/mês
     const result = parseOfferParams({ programa: 'longevidade-ativa', ciclo: '12', preco: '10' });
-    expect(result.preco).toBeCloseTo(279.58, 2);
+    expect(result.preco).toBeCloseTo(318.08, 2);
   });
 
   it('sobrevive a uma URL inteiramente hostil', () => {

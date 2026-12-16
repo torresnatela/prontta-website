@@ -48,8 +48,8 @@ export const getEmpresaConsultationPrice = (specialtyId: string, plan: PlanId): 
  * Preço de UM ciclo de programa à empresa: o repasse, sem margem nenhuma.
  *
  * ⚠️ NÃO use `getProgramSellPrice(id, cycle, 0)` aqui. Aquele caminho passa pelo
- * `ceilToStep`, e 25 das 36 combinações programa × ciclo têm repasse que não é
- * múltiplo de R$ 5 — Mente em Equilíbrio 6m sairia R$ 1.390 em vez dos R$ 1.386
+ * `ceilToStep`, e 34 das 36 combinações programa × ciclo têm repasse que não é
+ * múltiplo de R$ 5 — Mente em Equilíbrio 6m sairia R$ 1.565 em vez dos R$ 1.564
  * devidos. São centavos de diferença e uma afirmação falsa: a página inteira
  * promete que a empresa paga exatamente o repasse. `pricing.test.ts` trava o
  * contraexemplo para que ninguém "simplifique" isto de volta.
@@ -155,7 +155,7 @@ export interface ProgramsMonthlySummary {
  * O engine precifica o CICLO inteiro (3, 6 ou 12 meses) e `consolidateProposal`
  * soma esse valor cheio no total — o que, para o revendedor, é lido como
  * receita do mês. Para o RH isso seria mentira: 4 programas de 6 meses a
- * R$ 1.735 são R$ 6.940 de compromisso, mas ~R$ 1.157 por mês.
+ * R$ 1.967 são R$ 7.868 de compromisso, mas ~R$ 1.311 por mês.
  *
  * Mesmo tratamento que `lib/academias/pricing.ts` dá ao dividir o repasse do
  * ciclo pela duração dele.

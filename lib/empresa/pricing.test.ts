@@ -37,8 +37,8 @@ describe('paridade com o engine oficial', () => {
     expect(getEmpresaConsultationPrice('cardiologia-adulto', 'popular')).toBe(
       getConsultationCost('cardiologia-adulto', 'popular'),
     );
-    // Valor travado por lib/pricing/data.test.ts — a empresa paga os mesmos R$ 130.
-    expect(getEmpresaConsultationPrice('cardiologia-adulto', 'popular')).toBe(130);
+    // Valor travado por lib/pricing/data.test.ts — a empresa paga os mesmos R$ 150.
+    expect(getEmpresaConsultationPrice('cardiologia-adulto', 'popular')).toBe(150);
   });
 
   it('o preço do ciclo à empresa é o repasse EXATO, nas 36 combinações', () => {
@@ -58,9 +58,9 @@ describe('paridade com o engine oficial', () => {
    * que a empresa paga o repasse — este teste impede a "simplificação".
    */
   it('NÃO passa pelo preço de venda com margem 0 — o ceilToStep inflaria o repasse', () => {
-    expect(getProgramRepasse('mente-em-equilibrio', 6)).toBe(1386);
-    expect(getProgramSellPrice('mente-em-equilibrio', 6, 0)).toBe(1390);
-    expect(getEmpresaProgramCyclePrice('mente-em-equilibrio', 6)).toBe(1386);
+    expect(getProgramRepasse('mente-em-equilibrio', 6)).toBe(1564);
+    expect(getProgramSellPrice('mente-em-equilibrio', 6, 0)).toBe(1565);
+    expect(getEmpresaProgramCyclePrice('mente-em-equilibrio', 6)).toBe(1564);
 
     const inflados = PROGRAMS.flatMap((program) =>
       ([3, 6, 12] as Cycle[]).filter(
@@ -68,7 +68,7 @@ describe('paridade com o engine oficial', () => {
           getProgramSellPrice(program.id, cycle, 0) !== getProgramRepasse(program.id, cycle),
       ),
     );
-    expect(inflados.length).toBe(25);
+    expect(inflados.length).toBe(34);
   });
 });
 
@@ -88,31 +88,31 @@ describe('employeeSharePercent', () => {
 
 describe('summarizeProgramsMonthly', () => {
   it('amortiza o ciclo no mês e preserva o compromisso cheio', () => {
-    // performance 6m: custo 1485 + fee 250 = 1735, já múltiplo de R$ 5.
+    // performance 6m: custo 1717 + fee 250 = 1967 (não é múltiplo de R$ 5).
     const summary = summarizeProgramsMonthly([selection('a', 'performance', 6, 4)]);
 
-    expect(summary.items[0].cyclePrice).toBe(1735);
-    expect(summary.items[0].cycleTotal).toBe(6940);
-    expect(summary.items[0].monthlyEquivalent).toBeCloseTo(6940 / 6, 6);
-    expect(summary.cycleCommitment).toBe(6940);
-    expect(summary.monthlyTotal).toBeCloseTo(1156.6667, 3);
+    expect(summary.items[0].cyclePrice).toBe(1967);
+    expect(summary.items[0].cycleTotal).toBe(7868);
+    expect(summary.items[0].monthlyEquivalent).toBeCloseTo(7868 / 6, 6);
+    expect(summary.cycleCommitment).toBe(7868);
+    expect(summary.monthlyTotal).toBeCloseTo(1311.333, 3);
   });
 
   it('cobra o repasse cheio, sem arredondar', () => {
-    // mente-em-equilibrio 6m: 1136 + fee 250 = 1386. Nem um real a mais.
+    // mente-em-equilibrio 6m: 1314 + fee 250 = 1564. Nem um real a mais.
     const summary = summarizeProgramsMonthly([selection('a', 'mente-em-equilibrio', 6, 1)]);
-    expect(summary.items[0].cyclePrice).toBe(1386);
-    expect(summary.items[0].monthlyEquivalent).toBeCloseTo(1386 / 6, 6);
+    expect(summary.items[0].cyclePrice).toBe(1564);
+    expect(summary.items[0].monthlyEquivalent).toBeCloseTo(1564 / 6, 6);
   });
 
   it('soma ciclos diferentes sem misturar as bases', () => {
     const summary = summarizeProgramsMonthly([
-      selection('a', 'performance', 6, 1), // 1735 -> 289,1667/mês
-      selection('b', 'respirar-livre', 3, 2), // 877+100=977; 1954 -> 651,3333/mês
+      selection('a', 'performance', 6, 1), // 1967 -> 327,8333/mês
+      selection('b', 'respirar-livre', 3, 2), // 1014+100=1114; 2228 -> 742,6667/mês
     ]);
 
-    expect(summary.cycleCommitment).toBe(1735 + 1954);
-    expect(summary.monthlyTotal).toBeCloseTo(1735 / 6 + 1954 / 3, 6);
+    expect(summary.cycleCommitment).toBe(1967 + 2228);
+    expect(summary.monthlyTotal).toBeCloseTo(1967 / 6 + 2228 / 3, 6);
   });
 
   it('devolve zeros com lista vazia', () => {
@@ -148,10 +148,10 @@ describe('calculateBenefitCost', () => {
   it('compõe o mensal e projeta o anual e o compromisso do ciclo', () => {
     const cost = calculateBenefitCost(base);
 
-    expect(cost.programsMonthly).toBeCloseTo(6940 / 6, 6);
-    expect(cost.monthlyTotal).toBeCloseTo(10_000 + 6940 / 6, 6);
+    expect(cost.programsMonthly).toBeCloseTo(7868 / 6, 6);
+    expect(cost.monthlyTotal).toBeCloseTo(10_000 + 7868 / 6, 6);
     expect(cost.annualTotal).toBeCloseTo(cost.monthlyTotal * MONTHS_PER_YEAR, 6);
-    expect(cost.cycleCommitment).toBe(6940);
+    expect(cost.cycleCommitment).toBe(7868);
   });
 
   it('divide o per capita por elegíveis e por aderentes', () => {
@@ -187,7 +187,7 @@ describe('calculateBenefitCost', () => {
 
   it('soma o software mensal quando o engine o cobra', () => {
     const cost = calculateBenefitCost({ ...base, softwareMonthlyFee: 1499 });
-    expect(cost.monthlyTotal).toBeCloseTo(10_000 + 6940 / 6 + 1499, 6);
+    expect(cost.monthlyTotal).toBeCloseTo(10_000 + 7868 / 6 + 1499, 6);
   });
 
   it('não produz NaN nem Infinity sem população ou sem adesão', () => {
