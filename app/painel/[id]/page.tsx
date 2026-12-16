@@ -70,7 +70,9 @@ export default async function ProposalDetailPage({
             {CLIENT_TYPE_LABELS[proposal.clientType] ?? proposal.clientType}
           </p>
         </div>
-        <DownloadProposalButton payload={snapshot} />
+        <DownloadProposalButton
+          payload={{ ...snapshot, pricingModelVersion: proposal.pricingModelVersion }}
+        />
       </div>
 
       {isStale && (
