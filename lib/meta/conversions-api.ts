@@ -19,11 +19,11 @@ export function normalizePhoneForMeta(digits: string): string {
   return only.startsWith('55') && only.length >= 12 ? only : `55${only}`;
 }
 
-/** Nome em minúsculas, sem pontuação, dividido em primeiro e último. */
+/** Nome em minúsculas, sem pontuação (removida, não vira espaço), dividido em primeiro e último. */
 export function splitNameForMeta(name: string): { fn?: string; ln?: string } {
   const parts = name
     .toLocaleLowerCase('pt-BR')
-    .replace(/[^\p{L}\s]/gu, ' ')
+    .replace(/[^\p{L}\s]/gu, '')
     .split(/\s+/)
     .filter(Boolean);
   if (parts.length === 0) return {};

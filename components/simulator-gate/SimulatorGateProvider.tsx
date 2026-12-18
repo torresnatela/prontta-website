@@ -16,6 +16,7 @@ import { saveGateLead } from '@/lib/leads/actions'
 import type { LeadSegment } from '@/lib/leads/schemas'
 import { whatsappHref } from '@/lib/site-config'
 import { hasAdConsent } from '@/components/CookieConsent'
+import { isMetaPixelTrackedPath } from '@/components/MetaPixel'
 import { cn } from '@/lib/utils'
 
 /**
@@ -177,7 +178,9 @@ function GateModal({ step, segment, onPick, onBack, onDone, onClose }: GateModal
       setError(result.error)
       return
     }
-    if (adConsent) {
+    // Só conta a conversão se o lead foi gravado (o servidor segue a mesma
+    // regra) e se a página atual não é da área logada.
+    if (adConsent && result.ok && isMetaPixelTrackedPath(window.location.pathname)) {
       window.fbq?.('track', 'Lead', { content_category: segment }, { eventID: metaEventId })
     }
     const route = segment ? ROUTES[segment] : undefined

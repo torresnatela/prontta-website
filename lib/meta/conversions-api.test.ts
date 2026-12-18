@@ -33,7 +33,8 @@ describe('normalização para a Meta', () => {
   });
 
   it('nome vira primeiro e último, minúsculo e sem pontuação', () => {
-    expect(splitNameForMeta('Maria  da Silva-Souza')).toEqual({ fn: 'maria', ln: 'souza' });
+    expect(splitNameForMeta('Maria  da Silva-Souza')).toEqual({ fn: 'maria', ln: 'silvasouza' });
+    expect(splitNameForMeta("Jean-Luc D'Ávila")).toEqual({ fn: 'jeanluc', ln: 'dávila' });
     expect(splitNameForMeta('José')).toEqual({ fn: 'josé', ln: undefined });
   });
 });
@@ -52,7 +53,7 @@ describe('buildLeadEvent', () => {
     expect(event.user_data).toEqual({
       ph: [sha('5531999990000')],
       fn: [sha('maria')],
-      ln: [sha('souza')],
+      ln: [sha('silvasouza')],
       country: [sha('br')],
       client_ip_address: '200.1.2.3',
       client_user_agent: 'Mozilla/5.0',
