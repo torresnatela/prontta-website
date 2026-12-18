@@ -27,4 +27,25 @@ describe('gateLeadSchema', () => {
     expect(gateLeadSchema.safeParse({ ...valid, segment: 'hospital' }).success).toBe(false);
     expect(gateLeadSchema.safeParse({ ...valid, consent: false }).success).toBe(false);
   });
+
+  it('aceita os campos de medição do Meta Ads e descarta valores estranhos sem barrar o lead', () => {
+    const ok = gateLeadSchema.parse({
+      ...valid,
+      metaEventId: '0b8f7c1e-1111-4222-8333-944455556666',
+      adConsent: true,
+      pageUrl: 'https://www.pronttasaude.com.br/',
+    });
+    expect(ok.metaEventId).toBe('0b8f7c1e-1111-4222-8333-944455556666');
+    expect(ok.adConsent).toBe(true);
+
+    const odd = gateLeadSchema.parse({
+      ...valid,
+      metaEventId: '<script>',
+      adConsent: 'sim',
+      pageUrl: 'nao-e-url',
+    });
+    expect(odd.metaEventId).toBeUndefined();
+    expect(odd.adConsent).toBeUndefined();
+    expect(odd.pageUrl).toBeUndefined();
+  });
 });

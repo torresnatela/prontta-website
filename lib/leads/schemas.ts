@@ -32,6 +32,18 @@ export const gateLeadSchema = z.object({
     .refine((v) => v === undefined || isValidCnpj(v), 'CNPJ inválido.'),
   segment: z.enum(LEAD_SEGMENTS),
   consent: z.literal(true, { errorMap: () => ({ message: 'Marque a autorização.' }) }),
+  /**
+   * Medição do Meta Ads. `metaEventId` é o mesmo ID do fbq('track', 'Lead') no
+   * navegador (a Meta deduplica os dois envios). `adConsent` diz se o visitante
+   * aceitou os cookies de publicidade — sem isso nada vai para a Meta.
+   */
+  metaEventId: z
+    .string()
+    .regex(/^[\w-]{8,64}$/)
+    .optional()
+    .catch(undefined),
+  adConsent: z.boolean().optional().catch(undefined),
+  pageUrl: z.string().url().max(2000).optional().catch(undefined),
 });
 
 export type GateLeadInput = z.infer<typeof gateLeadSchema>;

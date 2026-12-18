@@ -12,6 +12,15 @@ import { MetaPixel } from './MetaPixel'
 const STORAGE_KEY = 'prontta-cookie-consent-v2'
 type Consent = 'accepted' | 'rejected'
 
+/** O visitante aceitou os cookies de análise e publicidade (Google e Meta)? */
+export function hasAdConsent(): boolean {
+  try {
+    return window.localStorage.getItem(STORAGE_KEY) === 'accepted'
+  } catch {
+    return false
+  }
+}
+
 /**
  * Banner de consentimento de cookies (LGPD) que controla o carregamento do
  * Google Analytics e do Meta Pixel. Os dois só são injetados depois do usuário
