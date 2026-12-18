@@ -15,6 +15,7 @@ import { Button, ButtonLink } from '@/components/ui/Button'
 import { saveGateLead } from '@/lib/leads/actions'
 import type { LeadSegment } from '@/lib/leads/schemas'
 import { whatsappHref } from '@/lib/site-config'
+import { hasAdConsent } from '@/components/CookieConsent'
 import { cn } from '@/lib/utils'
 
 /**
@@ -154,12 +155,20 @@ function GateModal({ step, segment, onPick, onBack, onDone, onClose }: GateModal
     }
     setError(null)
     setSaving(true)
+    // Conversão do Meta Ads: o mesmo ID vai no pixel (navegador) e na API de
+    // Conversões (servidor), e a Meta conta uma vez só. Sem aceite dos cookies
+    // de publicidade, nenhum dos dois envia nada.
+    const adConsent = hasAdConsent()
+    const metaEventId = newEventId()
     const result = await saveGateLead({
       name: nome,
       phone: telefone,
       cnpj: documento,
       segment,
       consent,
+      metaEventId,
+      adConsent,
+      pageUrl: window.location.href,
     })
     setSaving(false)
     // Erro de validação barra; falha de banco (sem mensagem) não — o lead
@@ -167,6 +176,9 @@ function GateModal({ step, segment, onPick, onBack, onDone, onClose }: GateModal
     if (result.error) {
       setError(result.error)
       return
+    }
+    if (adConsent) {
+      window.fbq?.('track', 'Lead', { content_category: segment }, { eventID: metaEventId })
     }
     const route = segment ? ROUTES[segment] : undefined
     if (route) {
@@ -293,8 +305,8 @@ function GateModal({ step, segment, onPick, onBack, onDone, onClose }: GateModal
                   className="mt-[3px] h-[18px] w-[18px] shrink-0 accent-cyan"
                 />
                 <span>
-                  Autorizo a Prontta Saúde a usar estes dados para entrar em contato comercial e
-                  enviar a proposta. Nenhuma informação de saúde é coletada aqui. Posso pedir a
+                  Autorizo a Prontta Saúde a usar estes dados para entrar em contato comercial,
+                  enviar a proposta e medir os resultados dos anúncios da Prontta. Nenhuma informação de saúde é coletada aqui. Posso pedir a
                   exclusão a qualquer momento pelo canal do encarregado de dados.
                 </span>
               </label>
@@ -379,4 +391,10 @@ function Field({ id, label, hint, value, onChange, ...input }: FieldProps) {
       {hint ? <small className="text-[12.5px] text-ink-3">{hint}</small> : null}
     </div>
   )
+}
+
+/** ID do evento para deduplicar pixel e API de Conversões. */
+function newEventId(): string {
+  if (typeof crypto !== 'undefined' && 'randomUUID' in crypto) return crypto.randomUUID()
+  return `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 12)}`
 }
